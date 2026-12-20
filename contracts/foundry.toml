@@ -6,7 +6,26 @@ out = "out"
 libs = ["lib"]
 solc_version = "0.8.24"
 
+# Явные настройки оптимизатора для экономии газа и легкой верификации на BaseScan
+optimizer = true
+optimizer_runs = 200
+
+# Разрешение скриптам (Deploy.s.sol) читать корень и записывать артефакты/адрес во фронтенд
+fs_permissions = [
+  { access = "read", path = "./" },
+  { access = "write", path = "../frontend/" }
+]
+
 remappings = [
   "forge-std/=lib/forge-std/src/",
   "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/"
 ]
+
+# Короткие имена сетей (используются через флаг --rpc-url localhost или --rpc-url base_sepolia)
+[rpc_endpoints]
+localhost = "http://127.0.0.1:8545"
+base_sepolia = "${BASE_SEPOLIA_RPC_URL}"
+
+# Настройки для автоматической верификации исходного кода в обозревателе блоков
+[etherscan]
+base_sepolia = { key = "${BASESCAN_API_KEY}", url = "https://basescan.org" }
