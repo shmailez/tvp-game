@@ -36,6 +36,7 @@ function GameScreen() {
   const { data: playerState, refetch: refetchPlayerState } = useReadContract({
     address: CONTRACT_ADDRESS,
     abi: tapMatchAbi,
+    chainId: 31337,
     functionName: 'getPlayerState',
     args: address ? [address] : undefined,
     query: {

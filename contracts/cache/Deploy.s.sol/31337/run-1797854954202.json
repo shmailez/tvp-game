@@ -1,0 +1,8 @@
+{
+  "transactions": [
+    {
+      "rpc": "http://127.0.0.1:8545"
+    }
+  ],
+  "recovery_generation": "0xfeaa1c5d390776370364cfb3f88472370d6ea276b8ea81b2daa495581ae8436a"
+}
